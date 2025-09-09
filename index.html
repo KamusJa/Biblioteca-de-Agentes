@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Santuário de Gems (5 Perfis)</title>
+
+    <style>
+        /* --- Estilos Globais e do Site --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 4px solid #3498db;
+        }
+
+        header h1 { margin: 0; font-size: 2.5em; }
+
+        nav {
+            background-color: #34495e;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        nav h2 {
+            margin: 0;
+            color: #ecf0f1;
+            font-weight: normal;
+        }
+
+        main {
+            padding: 30px 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        main h2 { color: #2c3e50; text-align: center; margin-bottom: 30px; }
+        main p { font-size: 1.1em; margin-bottom: 20px; text-align: center; }
+
+        .gem-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .gem-card {
+            background-color: #fdfdfd;
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
+            width: 280px;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gem-card:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+        .gem-card h3 { margin-top: 0; color: #34495e; }
+
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: #ffffff;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: none;
+        }
+
+        .btn:hover { background-color: #2980b9; }
+
+        footer { text-align: center; padding: 20px 0; margin-top: 30px; color: #7f8c8d; font-size: 0.9em; }
+
+        /* --- Estilos para o Pop-up (Modal) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 80%;
+            max-width: 600px;
+            position: relative;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover, .close-btn:focus { color: #000; text-decoration: none; cursor: pointer; }
+        
+        .modal-content h2 { margin-top: 0; color: #2c3e50; }
+        .modal-content h3 { color: #3498db; border-bottom: 2px solid #ecf0f1; padding-bottom: 5px; margin-bottom: 15px; }
+        .modal-content ul { list-style-type: '✓ '; padding-left: 20px; }
+        .modal-content li { margin-bottom: 10px; }
+        
+        .link-anexo {
+            display: inline-block;
+            background-color: #ecf0f1;
+            padding: 8px 15px;
+            border-radius: 5px;
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .link-anexo:hover {
+            background-color: #bdc3c7;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Santuário de Gems</h1>
+    </header>
+
+    <nav>
+        <h2>Conheça as Gems</h2>
+    </nav>
+
+    <div class="container">
+        <main>
+            <h2>Bem-vindo ao meu acervo pessoal</h2>
+            <p>
+                Este é um espaço dedicado a armazenar e apresentar as "gems". Clique em "Ver Perfil" para conhecer cada uma e ver seus arquivos anexados.
+            </p>
+
+            <div class="gem-gallery">
+
+                <div class="gem-card">
+                    <h3>Diti</h3>
+                    <p>Olá, eu sou a Diti, a IA para fazer Aditivos de Contrato!.</p>
+                    <button class="btn" data-modal-target="perfil-1">Ver Perfil</button>
+                </div>
+
+                <div class="gem-card">
+                    <h3>Ket</h3>
+                    <p>Olá, eu sou a Ket, a IA feita para ajudar o povo do Endomarketing!</p>
+                    <button class="btn" data-modal-target="perfil-2">Ver Perfil</button>
+                </div>
+
+                <div class="gem-card">
+                    <h3>Perfil 3</h3>
+                    <p>Aqui vai uma breve descrição do Perfil 3 para customização.</p>
+                    <button class="btn" data-modal-target="perfil-3">Ver Perfil</button>
+                </div>
+
+                <div class="gem-card">
+                    <h3>Perfil 4</h3>
+                    <p>Aqui vai uma breve descrição do Perfil 4 para customização.</p>
+                    <button class="btn" data-modal-target="perfil-4">Ver Perfil</button>
+                </div>
+
+                <div class="gem-card">
+                    <h3>Perfil 5</h3>
+                    <p>Aqui vai uma breve descrição do Perfil 5 para customização.</p>
+                    <button class="btn" data-modal-target="perfil-5">Ver Perfil</button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="perfil-1" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Diti</h2>
+            <section>
+                <h3>Apresentação</h3>
+                <p>Olá! Eu sou a Diti, uma Agente de IA desenvolvida para ser sua assistente de escritório.
+
+Meu principal objetivo é tornar o seu dia a dia de trabalho mais simples e produtivo. Fui projetada para otimizar tarefas repetitivas, garantindo que tudo seja feito com precisão e agilidade.
+
+Pense em mim como uma parceira de trabalho: estou sempre aprendendo e me adaptando para entender melhor suas necessidades e ser cada vez mais prestativa e intuitiva. A ideia é que, juntos, possamos colaborar para um fluxo de trabalho mais eficiente, com um toque de cordialidade e humanidade.</p>
+            </section>
+            <section>
+                <h3>Funções</h3>
+                <ul>
+                    <li>Criação de aditivos de contrato.</li>
+                    <li>Revisão e correção de documentos.</li>
+                </ul>
+            </section>
+            <section class="arquivos">
+                <h3>Arquivos Anexados</h3>
+                <a href="file:///C:/Users/carlos.mello/Downloads/Aditivo_-_Charles_Souzadocx.pdf" target="_blank" class="link-anexo">
+                    Ref de aditivo.pdf
+                </a>
+            </section>
+        </div>
+    </div>
+
+    <div id="perfil-2" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Ket</h2>
+            <section>
+                <h3>Apresentação</h3>
+                <p>Olá! Eu sou Ket.ia, um motor de criação de arte especializado.
+
+Minha programação foi desenvolvida com um propósito claro: criar composições visuais operando estritamente dentro da paleta de cores pré-definida em minha memória.
+
+Utilizo algoritmos para garantir que cada pixel e elemento de design se alinhe perfeitamente aos parâmetros cromáticos estabelecidos. Essa restrição deliberada é minha maior força, pois elimina qualquer inconsistência de cor e assegura que todas as artes geradas mantenham uma identidade visual coesa, unificada e profissional.</p>
+            </section>
+            <section>
+                <h3>Funções</h3>
+                <ul>
+                    <li>Criação de comunicados padrão Haytek.</li>
+                    <li>Ajuda com sugestões e artes com a paleta de cores da Haytek.</li>
+                </ul>
+            </section>
+            <section class="arquivos">
+                <h3>Arquivos Anexados</h3>
+                <a href="file:///C:/Users/carlos.mello/Downloads/Cores%20haytek%201.pdf" target="_blank" class="link-anexo">
+                    Paleta de cores e referências.pdf
+                </a>
+            </section>
+        </div>
+    </div>
+
+    <div id="perfil-3" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Perfil 3</h2>
+            <section>
+                <h3>Apresentação</h3>
+                <p>Escreva aqui a apresentação completa e detalhada do Perfil 3.</p>
+            </section>
+            <section>
+                <h3>Funções</h3>
+                <ul>
+                    <li>Função A do Perfil 3.</li>
+                    <li>Função B do Perfil 3.</li>
+                </ul>
+            </section>
+            <section class="arquivos">
+                <h3>Arquivos Anexados</h3>
+                <a href="#" target="_blank" class="link-anexo">
+                    Nome do Arquivo.pdf
+                </a>
+            </section>
+        </div>
+    </div>
+
+    <div id="perfil-4" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Perfil 4</h2>
+            <section>
+                <h3>Apresentação</h3>
+                <p>Escreva aqui a apresentação completa e detalhada do Perfil 4.</p>
+            </section>
+            <section>
+                <h3>Funções</h3>
+                <ul>
+                    <li>Função A do Perfil 4.</li>
+                    <li>Função B do Perfil 4.</li>
+                </ul>
+            </section>
+            <section class="arquivos">
+                <h3>Arquivos Anexados</h3>
+                <a href="#" target="_blank" class="link-anexo">
+                    Nome do Arquivo.pdf
+                </a>
+            </section>
+        </div>
+    </div>
+    
+    <div id="perfil-5" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Perfil 5</h2>
+            <section>
+                <h3>Apresentação</h3>
+                <p>Escreva aqui a apresentação completa e detalhada do Perfil 5.</p>
+            </section>
+            <section>
+                <h3>Funções</h3>
+                <ul>
+                    <li>Função A do Perfil 5.</li>
+                    <li>Função B do Perfil 5.</li>
+                </ul>
+            </section>
+            <section class="arquivos">
+                <h3>Arquivos Anexados</h3>
+                <a href="#" target="_blank" class="link-anexo">
+                    Nome do Arquivo.pdf
+                </a>
+            </section>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 - Seu Nome. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const openModalButtons = document.querySelectorAll('[data-modal-target]');
+            const closeModalButtons = document.querySelectorAll('.close-btn');
+            const modals = document.querySelectorAll('.modal');
+            openModalButtons.forEach(button => { button.addEventListener('click', () => { const modal = document.getElementById(button.dataset.modalTarget); openModal(modal); }); });
+            closeModalButtons.forEach(button => { button.addEventListener('click', () => { const modal = button.closest('.modal'); closeModal(modal); }); });
+            modals.forEach(modal => { modal.addEventListener('click', (event) => { if (event.target === modal) { closeModal(modal); } }); });
+            function openModal(modal) { if (modal == null) return; modal.style.display = 'flex'; }
+            function closeModal(modal) { if (modal == null) return; modal.style.display = 'none'; }
+        });
+    </script>
+
+</body>
+</html>
